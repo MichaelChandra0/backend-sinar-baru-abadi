@@ -4,7 +4,7 @@ from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
-from app.routers import admin, product, galeri
+from app.routers import about_us, admin, contact_us, product, galeri
 from app.storage import firestore_db
 
 # Buat semua tabel di PostgreSQL secara otomatis saat pertama kali jalan
@@ -15,8 +15,10 @@ app = FastAPI(title="API Website Toko Sinar Baru Abadi Palembang", version="1.0.
 # Izinkan akses dari Front-end React (localhost & domain produksi nanti)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Ganti dengan URL frontend saat sudah deploy
-    allow_credentials=True,
+    allow_origins=[
+        "http://localhost:5173"
+    ],  # Ganti dengan URL frontend saat sudah deploy
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -25,6 +27,8 @@ app.add_middleware(
 app.include_router(admin.router)
 app.include_router(product.router)
 app.include_router(galeri.router)
+app.include_router(about_us.router)
+app.include_router(contact_us.router)
 
 
 # Endpoint khusus untuk menyajikan gambar dari Firestore sebagai file WebP asli

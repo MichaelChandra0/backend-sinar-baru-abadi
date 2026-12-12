@@ -16,7 +16,7 @@ class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
-    product_name = Column(String(150), nullable=False)
+    name = Column("product_name", String(150), nullable=False)
     category = Column(String(100), index=True, nullable=False)
     estimated_price = Column(String(100), nullable=False)
     description = Column(Text, nullable=True)
@@ -32,6 +32,31 @@ class Testimonial(Base):
     client_name = Column(String(150), nullable=False)
     project_category = Column(String(100), index=True, nullable=False)
     location = Column(String(150), nullable=True)
-    review_text = Column(Text, nullable=False)
+    description = Column(Text, nullable=False)
     image_url = Column(String(500), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class AboutUs(Base):
+    __tablename__ = "about_us"
+
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(150), nullable=False)
+    content = Column(Text, nullable=False)
+    image_url = Column(String(500), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+
+
+class ContactUs(Base):
+    __tablename__ = "contact_us"
+
+    id = Column(Integer, primary_key=True, index=True)
+    address = Column(Text, nullable=False)
+    phone = Column(String(50), nullable=False)
+    email = Column(String(254), nullable=True)
+    whatsapp = Column(String(50), nullable=True)
+    maps_url = Column(String(500), nullable=True)
+    opening_hours = Column(String(255), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())

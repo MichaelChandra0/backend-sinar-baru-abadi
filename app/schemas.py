@@ -40,3 +40,44 @@ class TestimonialResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class AboutUsCreate(BaseModel):
+    title: str
+    content: str
+    image_url: Optional[str] = None
+
+
+class AboutUsUpdate(AboutUsCreate):
+    pass
+
+
+class AboutUsResponse(AboutUsCreate):
+    id: int
+    created_at: datetime
+    updated_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
+
+
+class ContactUsCreate(BaseModel):
+    address: str
+    phone: str
+    email: Optional[str] = None
+    whatsapp: Optional[str] = None
+    maps_url: Optional[str] = None
+    opening_hours: Optional[str] = None
+
+
+class ContactUsUpdate(ContactUsCreate):
+    pass
+
+
+class ContactUsResponse(ContactUsCreate):
+    id: int
+    created_at: datetime
+    updated_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
