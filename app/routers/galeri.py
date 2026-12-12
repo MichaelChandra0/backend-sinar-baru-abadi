@@ -46,6 +46,45 @@ def create_testimonial(
     return new_item
 
 
+# ADMIN ONLY: Edit testimoni
+@router.put("/{testimonial_id}", response_model=schemas.TestimonialResponse)
+def update_testimonial(
+    testimonial_id: int,
+    client_name: str = Form(...),
+    project_category: str = Form(...),
+    review_text: str = Form(...),
+    location: Optional[str] = Form(None),
+    image: Optional[UploadFile] = File(None),
+    db: Session = Depends(get_db),
+    current_admin: models.Admin = Depends(auth.get_current_admin),
+):
+    item = (
+        db.query(models.Testimonial)
+        .filter(models.Testimonial.id == testimonial_id)
+        .first()
+    )
+    if not item:
+        raise HTTPException(status_code=404, detail="Testimoni tidak ditemukan.")
+
+    old_image_url = item.image_url
+    item.client_name = client_name
+    item.project_category = project_category
+    item.review_text = review_text
+    item.location = location
+
+    if image and image.filename:
+        item.image_url = storage.compress_and_upload_to_firestore(
+            image, folder="testimonials"
+        )
+
+    db.commit()
+    db.refresh(item)
+
+    if item.image_url != old_image_url:
+        storage.delete_image_from_firestore(old_image_url)
+    return item
+
+
 # ADMIN ONLY: Hapus testimoni
 @router.delete("/{testimonial_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_testimonial(

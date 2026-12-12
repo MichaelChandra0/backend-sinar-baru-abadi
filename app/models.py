@@ -32,7 +32,7 @@ class Testimonial(Base):
     client_name = Column(String(150), nullable=False)
     project_category = Column(String(100), index=True, nullable=False)
     location = Column(String(150), nullable=True)
-    description = Column(Text, nullable=False)
+    review_text = Column("description", Text, nullable=False)
     image_url = Column(String(500), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
