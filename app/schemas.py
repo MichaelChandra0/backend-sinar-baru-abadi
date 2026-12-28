@@ -61,6 +61,64 @@ class AboutUsResponse(AboutUsCreate):
         from_attributes = True
 
 
+class AboutUsTextItem(BaseModel):
+    title: str
+    description: str
+
+
+class AboutUsServiceItem(BaseModel):
+    label: str
+    description: str
+
+
+class AboutUsHero(BaseModel):
+    eyebrow: str
+    title: str
+    description: str
+
+
+class AboutUsProfile(BaseModel):
+    eyebrow: str
+    title: str
+    paragraphs: list[str]
+    image_url: Optional[str] = None
+    image_caption: str
+    footnote: str
+
+
+class AboutUsValues(BaseModel):
+    eyebrow: str
+    items: list[AboutUsTextItem]
+
+
+class AboutUsQuality(BaseModel):
+    eyebrow: str
+    title: str
+    description: str
+    footnotes: list[str]
+    items: list[AboutUsTextItem]
+
+
+class AboutUsServices(BaseModel):
+    eyebrow: str
+    title: str
+    subtext: list[str]
+    items: list[AboutUsServiceItem]
+
+
+class AboutUsPageContent(BaseModel):
+    hero: AboutUsHero
+    profile: AboutUsProfile
+    values: AboutUsValues
+    quality: AboutUsQuality
+    services: AboutUsServices
+
+
+class AboutUsPageContentResponse(BaseModel):
+    content: AboutUsPageContent
+    updated_at: Optional[datetime] = None
+
+
 class ContactUsCreate(BaseModel):
     address: str
     phone: str
