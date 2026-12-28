@@ -119,6 +119,63 @@ class AboutUsPageContentResponse(BaseModel):
     updated_at: Optional[datetime] = None
 
 
+class ContactHoursItem(BaseModel):
+    day: str
+    time: str
+
+
+class ContactLinkItem(BaseModel):
+    label: str
+    value: str
+    href: str
+
+
+class ContactPreparationItem(BaseModel):
+    title: str
+    description: str
+
+
+class ContactWorkshopContent(BaseModel):
+    eyebrow: str
+    title: str
+    map_embed_url: str
+    address_label: str
+    address: str
+    map_note: str
+    maps_link_label: str
+    maps_url: str
+    hours_eyebrow: str
+    hours_title: str
+    schedule: list[ContactHoursItem]
+    visit_title: str
+    visit_description: str
+
+
+class ContactOfficialContent(BaseModel):
+    eyebrow: str
+    title: str
+    description: str
+    links: list[ContactLinkItem]
+
+
+class ContactPreparationContent(BaseModel):
+    eyebrow: str
+    title: str
+    description: str
+    steps: list[ContactPreparationItem]
+
+
+class ContactPageContent(BaseModel):
+    workshop: ContactWorkshopContent
+    official: ContactOfficialContent
+    preparation: ContactPreparationContent
+
+
+class ContactPageContentResponse(BaseModel):
+    content: ContactPageContent
+    updated_at: Optional[datetime] = None
+
+
 class ContactUsCreate(BaseModel):
     address: str
     phone: str

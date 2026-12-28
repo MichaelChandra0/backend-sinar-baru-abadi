@@ -58,6 +58,16 @@ class AboutUsPageContent(Base):
     )
 
 
+class ContactPageContent(Base):
+    __tablename__ = "contact_page_content"
+
+    key = Column(String(50), primary_key=True)
+    content = Column(JSON, nullable=False)
+    updated_at = Column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class ContactUs(Base):
     __tablename__ = "contact_us"
 
