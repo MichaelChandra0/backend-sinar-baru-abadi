@@ -16,7 +16,8 @@ app = FastAPI(title="API Website Toko Sinar Baru Abadi Palembang", version="1.0.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173"
+        "http://localhost:5173",
+        "https://sinarbaruabadi-nine.vercel.app"
     ],  # Ganti dengan URL frontend saat sudah deploy
     allow_credentials=False,
     allow_methods=["*"],
